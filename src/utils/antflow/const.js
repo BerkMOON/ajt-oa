@@ -105,7 +105,7 @@ export class approvalButtonConf {
   };
 }
 /**
- * 流程设计审批按钮显示
+ * 审批环节设计审批按钮显示
  */
 export let approvalPageButtons = [
   {

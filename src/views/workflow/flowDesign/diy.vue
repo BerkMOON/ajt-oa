@@ -55,8 +55,8 @@ const processDesign = ref(null);
 let activeStep = ref("basicSetting"); // 激活的步骤面板
 
 let steps = ref([
-    { label: "基础设置", key: "basicSetting" },
-    { label: "流程设计", key: "processDesign" },
+    { label: "审批项目名称", key: "basicSetting" },
+    { label: "审批环节设计", key: "processDesign" },
 ]);
 
 const changeSteps = (item) => {

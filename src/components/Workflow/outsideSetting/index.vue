@@ -129,7 +129,7 @@ const getData = () => {
   return new Promise((resolve, reject) => {
     proxy.$refs["ruleFormRef"].validate((valid, fields) => {
       if (!valid) {
-        emit("nextChange", { label: "基础设置", key: "basicSetting" });
+        emit("nextChange", { label: "审批项目名称", key: "basicSetting" });
         reject({ valid: false });
       }
       form.effectiveStatus = form.effectiveStatus ? 1 : 0;

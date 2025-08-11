@@ -45,7 +45,7 @@ let props = defineProps({
     default: true,
   }
 });
-/* 注意：formJson是指表单设计器导出的json，此处演示的formJson只是一个空白表单json！！ */
+/* 注意：formJson是指审批内容设计器导出的json，此处演示的formJson只是一个空白表单json！！ */
 const formJson = reactive(JSON.parse(props.lfFormData || "{}"));//表单字段渲染
 const formData = reactive(JSON.parse(props.lfFieldsData || "{}"));//表单字段输入值渲染 
 const lfFieldPermData = reactive(JSON.parse(props.lfFieldPerm || "{}"));//表单字段权限控制 

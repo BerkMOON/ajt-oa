@@ -173,7 +173,7 @@ const leaveTypeOptions = [{
   "value": 4
 }];
 let startForm = reactive({
-  formCode: "LEAVETIME",//流程设计的流程类型
+  formCode: "LEAVETIME",//审批环节设计的流程类型
   isLowCodeFlow: true,//低代码表单标识
   lfFields: form,//表单字段json
   operationType: 1,//1固常量:代表流程发起

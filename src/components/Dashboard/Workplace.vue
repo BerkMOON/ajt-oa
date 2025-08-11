@@ -8,11 +8,11 @@
                             <el-tooltip placement="right">
                                 <template #content>
                                     <span>
-                                        <el-alert style="margin-bottom: 5px;" title="第一步：新增：流程管理->流程类型->新增"
+                                        <el-alert style="margin-bottom: 5px;" title="第一步：新增：审核中心->审核流程管理->新增"
                                             type="success" effect="dark" :closable="false" />
-                                        <el-alert style="margin-bottom: 5px;" title="第二步：设计：流程管理->流程类型->点击【流程设计】"
+                                        <el-alert style="margin-bottom: 5px;" title="第二步：设计：审核中心->流程类型->点击【设计流程】"
                                             type="success" effect="dark" :closable="false" />
-                                        <el-alert style="margin-bottom: 5px;" title="第三步：启用：流程管理->流程设计->版本管理->点击【启用】"
+                                        <el-alert style="margin-bottom: 5px;" title="第三步：启用：审核中心->审核流程设计->版本管理->点击【启用】"
                                             type="success" effect="dark" :closable="false" />
                                     </span>
                                 </template>

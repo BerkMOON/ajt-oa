@@ -14,7 +14,7 @@
           <p class="error-modal-desc">以下内容不完善，需进行修改</p>
           <div class="error-modal-list">
             <div class="error-modal-item" v-for="(item, index) in list" :key="index">
-              <div class="error-modal-item-label">流程设计</div>
+              <div class="error-modal-item-label">审批环节设计</div>
               <div class="error-modal-item-content">【{{ item.name }}】 未选择{{ item.nodeType }}</div>
             </div>
           </div>

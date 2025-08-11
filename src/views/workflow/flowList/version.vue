@@ -7,7 +7,7 @@
          <div class="mb-4 fl">
             <el-alert type="warning" show-icon :closable="false">
                <div class="marquee-container">
-                  <div class="marquee-text">【温馨提示】点击【启用】按钮，流程设计才能生效哦</div>
+                  <div class="marquee-text">【温馨提示】点击【启用】按钮，审批环节设计才能生效哦</div>
                </div>
             </el-alert>
          </div>
@@ -26,10 +26,10 @@
             <el-table-column label="版本名称" align="center" prop="bpmnName" :show-overflow-tooltip="true" />
             <el-table-column label="流程分类" align="center" prop="isLowCodeFlow">
                <template #default="item">
-                  <el-tooltip v-if="item.row.isLowCodeFlow != 1" content="自定义表单+流程设计器" placement="top">
+                  <el-tooltip v-if="item.row.isLowCodeFlow != 1" content="自定义表单+审批环节设计器" placement="top">
                      <el-tag type="warning" round>DIY</el-tag>
                   </el-tooltip>
-                  <el-tooltip v-if="item.row.isLowCodeFlow == 1" content="低代码表单+流程设计器" placement="top">
+                  <el-tooltip v-if="item.row.isLowCodeFlow == 1" content="低代码表单+审批环节设计器" placement="top">
                      <el-tag type="success" round>LF</el-tag>
                   </el-tooltip>
                </template>
@@ -115,10 +115,10 @@ const handleEdit = (row) => {
       id: row.id
    };
    if (row.isLowCodeFlow == '1') {
-      let obj = { path: "/workflow/lf-design", query: params };
+      let obj = { path: "/flowtask/lf-design", query: params };
       proxy.$tab.openPage(obj);
    } else {
-      let obj = { path: "/workflow/diy-design", query: params };
+      let obj = { path: "/flowtask/diy-design", query: params };
       proxy.$tab.openPage(obj);
    }
 }
@@ -142,12 +142,12 @@ function handlePreview(row) {
    const params = {
       id: row.id
    };
-   let obj = { path: "/workflow/flowPreview", query: params };
+   let obj = { path: "/flowtask/flowPreview", query: params };
    proxy.$tab.openPage(obj);
 }
 /**  返回按钮操作 */
 const backPage = () => {
-   const obj = { path: "/workflow/flowlist" };
+   const obj = { path: "/flowtask/flowlist" };
    proxy.$tab.closeOpenPage(obj);
 }
 </script>

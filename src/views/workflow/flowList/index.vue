@@ -24,10 +24,10 @@
             <el-table-column label="版本名称" align="center" prop="bpmnName" :show-overflow-tooltip="true" />
             <el-table-column label="流程分类" align="center" prop="isLowCodeFlow" :show-overflow-tooltip="true">
                <template #default="item">
-                  <el-tooltip v-if="item.row.isLowCodeFlow != 1" content="自定义表单+流程设计器" placement="top">
+                  <el-tooltip v-if="item.row.isLowCodeFlow != 1" content="自定义表单+审批环节设计器" placement="top">
                      <el-tag type="warning" round>DIY</el-tag>
                   </el-tooltip>
-                  <el-tooltip v-if="item.row.isLowCodeFlow == 1" content="低代码表单+流程设计器" placement="top">
+                  <el-tooltip v-if="item.row.isLowCodeFlow == 1" content="低代码表单+审批环节设计器" placement="top">
                      <el-tag type="success" round>LF</el-tag>
                   </el-tooltip>
                </template>
@@ -139,9 +139,9 @@ const handleCopy = (row) => {
    };
    let obj = {};
    if (row.isLowCodeFlow == '1') {
-      obj = { path: "/workflow/lf-design", query: params };
+      obj = { path: "/flowtask/lf-design", query: params }; // 菜单改动需要改
    } else {
-      obj = { path: "/workflow/diy-design", query: params };
+      obj = { path: "/flowtask/diy-design", query: params }; // 菜单改动需要改
    }
    proxy.$tab.openPage(obj);
 }

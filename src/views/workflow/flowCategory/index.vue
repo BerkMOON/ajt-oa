@@ -317,7 +317,7 @@ async function handleLFDesign(row) {
         fc: row.key
     };
     proxy.$modal.closeLoading();
-    const obj = { path: "/workflow/lf-design", query: param };
+    const obj = { path: "/flowtask/lf-design", query: param }; // 菜单改动需要改
     proxy.$tab.openPage(obj);
 }
 /** 选择通知消息设置 */

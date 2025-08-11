@@ -166,7 +166,7 @@ const getJson = () => {
     tipList.value = [];
     reErr(nodeConfig.value);
     if (tipList.value.length != 0) {
-        emit('nextChange', { label: "流程设计", key: "processDesign" });
+        emit('nextChange', { label: "审批环节设计", key: "processDesign" });
         tipVisible.value = true;
         return false;
     }
@@ -175,7 +175,7 @@ const getJson = () => {
         const { isSuccess, msg } = handleVerifyFunc(nodeConfig.value);
         if (!isSuccess) {
             proxy.$modal.msgError(msg);
-            emit('nextChange', { label: "流程设计", key: "processDesign" });
+            emit('nextChange', { label: "审批环节设计", key: "processDesign" });
             return false;
         }
     }

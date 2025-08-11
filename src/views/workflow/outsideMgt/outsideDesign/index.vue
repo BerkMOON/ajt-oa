@@ -60,9 +60,9 @@ const processDesign = ref(null);
 let lfFormDataConfig = ref(null);
 let activeStep = ref("basicSetting");
 let steps = ref([
-    { label: "基础设置", key: "basicSetting" },
-    { label: "表单设计", key: "formDesign" },
-    { label: "流程设计", key: "processDesign" },
+    { label: "审批项目名称", key: "basicSetting" },
+    { label: "审批内容设计", key: "formDesign" },
+    { label: "审批环节设计", key: "processDesign" },
 ]);
 
 const changeSteps = (item) => {

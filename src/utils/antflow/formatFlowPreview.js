@@ -2,7 +2,7 @@
 import { isEmpty, isEmptyArray } from "@/utils/antflow/ObjectUtils";
 export class FormatPreviewUtils {
   /**
-   * 对基础设置,高级设置等设置页内容进行格式化
+   * 对审批项目名称,高级设置等设置页内容进行格式化
    * @param param
    */
   // 静态方法，用于格式化设置参数

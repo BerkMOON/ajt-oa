@@ -81,7 +81,7 @@
               </template>
             </draggable>
             <div v-show="!drawingList.length" class="empty-info">
-              从左侧拖入或点选组件进行表单设计
+              从左侧拖入或点选组件进行审批内容设计
             </div>
           </el-form>
         </el-row>

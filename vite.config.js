@@ -40,6 +40,21 @@ export default defineConfig(({ mode, command }) => {
           chunkFileNames: "static/js/[name]-[hash].js",
           entryFileNames: "static/js/[name]-[hash].js",
           assetFileNames: "static/[ext]/[name]-[hash].[ext]",
+          // 保守的手动分包策略 - 避免循环依赖
+          manualChunks: {
+            // Vue生态系统 - 保持在一起避免循环依赖
+            'vue-vendor': ['vue', 'vue-router', 'pinia'],
+            // Element Plus UI库
+            'element-vendor': ['element-plus', '@element-plus/icons-vue'],
+            // 图表库独立
+            'echarts-vendor': ['echarts'],
+            // 工具库合并
+            'utils-vendor': ['axios', 'js-cookie', 'nprogress', 'clipboard', 'file-saver', 'jsencrypt'],
+            // 编辑器相关
+            'editor-vendor': ['@vueup/vue-quill', 'js-beautify'],
+            // 其他第三方库
+            'libs-vendor': ['fuse.js', 'splitpanes', 'vue-cropper', 'vuedraggable']
+          }
         },
       },
       commonjsOptions: {
