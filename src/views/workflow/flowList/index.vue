@@ -18,8 +18,8 @@
       </div>
       <div class="table-box">
          <el-table v-loading="loading" :data="configList">
-            <el-table-column label="类型标识" align="center" prop="formCode" :show-overflow-tooltip="true" width="150" />
-            <el-table-column label="类型名称" align="center" prop="formCodeDisplayName" :show-overflow-tooltip="true" />
+            <el-table-column label="业务类别" align="center" prop="formCode" :show-overflow-tooltip="true" width="150" />
+            <el-table-column label="流程名称" align="center" prop="formCodeDisplayName" :show-overflow-tooltip="true" />
             <el-table-column label="版本编号" align="center" prop="bpmnCode" :show-overflow-tooltip="true" />
             <el-table-column label="版本名称" align="center" prop="bpmnName" :show-overflow-tooltip="true" />
             <el-table-column label="流程分类" align="center" prop="isLowCodeFlow" :show-overflow-tooltip="true">

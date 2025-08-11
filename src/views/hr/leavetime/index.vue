@@ -195,7 +195,7 @@ function getList() {
 getList();
 
 /**
- * 获取请假类型名称
+ * 获取请假流程名称
  * @param key 
  */
 function getLeaveType(key) {

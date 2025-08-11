@@ -27,7 +27,7 @@
                   </el-tooltip>
                </template>
             </el-table-column>
-            <el-table-column label="类型名称" align="center" prop="processTypeName" :show-overflow-tooltip="true" />
+            <el-table-column label="流程名称" align="center" prop="processTypeName" :show-overflow-tooltip="true" />
             <el-table-column label="流程编号" align="center" prop="processNumber" :show-overflow-tooltip="true">
                <template #default="item">
                   <el-tooltip class="box-item" effect="dark" placement="right">

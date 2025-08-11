@@ -12,7 +12,7 @@
                         <el-form-item>
                             <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
                             <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-                            <el-button type="success" plain icon="CirclePlus" @click="createLFTemp">新增(LF)</el-button>
+                            <el-button type="success" plain icon="CirclePlus" @click="createLFTemp">新增</el-button>
                         </el-form-item>
                         <el-form-item style="float: right;">
                             <right-toolbar v-model:showSearch="showSearch" @queryTable="getLFPageList"
@@ -22,7 +22,7 @@
                 </div>
                 <div class="table-box">
                     <el-table v-loading="loading" :data="LFPageList" height="50vh">
-                        <el-table-column label="类型标识" align="center" prop="key" v-if="columns[0].visible"
+                        <el-table-column label="业务类别" align="center" prop="key" v-if="columns[0].visible"
                             :show-overflow-tooltip="true">
                             <template #default="item">
                                 <el-tooltip class="box-item" effect="dark" placement="right">
@@ -33,7 +33,7 @@
                                 </el-tooltip>
                             </template>
                         </el-table-column>
-                        <el-table-column label="类型名称" align="center" prop="value" v-if="columns[1].visible"
+                        <el-table-column label="流程名称" align="center" prop="value" v-if="columns[1].visible"
                             :show-overflow-tooltip="true" />
                         <el-table-column label="流程分类" align="center" prop="type" v-if="columns[2].visible"
                             :show-overflow-tooltip="true">
@@ -91,9 +91,9 @@
                 </div>
                 <div class="table-box">
                     <el-table v-loading="loading" :data="DIYList" height="50vh">
-                        <el-table-column label="类型标识" align="center" prop="key" v-if="columns[0].visible"
+                        <el-table-column label="业务类别" align="center" prop="key" v-if="columns[0].visible"
                             :show-overflow-tooltip="true" />
-                        <el-table-column label="类型名称" align="center" prop="value" v-if="columns[1].visible"
+                        <el-table-column label="流程名称" align="center" prop="value" v-if="columns[1].visible"
                             :show-overflow-tooltip="true" />
                         <el-table-column label="流程分类" align="center" prop="type" v-if="columns[2].visible"
                             :show-overflow-tooltip="true">
@@ -139,21 +139,21 @@
                 </div>
             </el-tab-pane>
         </el-tabs>
-        <!-- 添加类型标识 -->
+        <!-- 添加业务类别 -->
         <el-dialog :title="title" v-model="openForm" append-to-body>
             <el-form :model="form" :rules="rules" ref="formRef" label-width="130px" style="margin: 0 20px;">
 
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item label="类型标识" prop="key">
+                        <el-form-item label="业务类别" prop="key">
                             <el-input v-model="form.key" placeholder="请输入类型唯一标识" />
                         </el-form-item>
                     </el-col>
                 </el-row>
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item label="类型名称" prop="value">
-                            <el-input v-model="form.value" placeholder="请输入类型名称" />
+                        <el-form-item label="流程名称" prop="value">
+                            <el-input v-model="form.value" placeholder="请输入流程名称" />
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -220,7 +220,7 @@ const data = reactive({
         value: [{
             required: true,
             pattern: /^[\u4e00-\u9fa5]{4,10}$/,
-            message: '请输入类型名称(必须包含汉字,4-10位长度)',
+            message: '请输入流程名称(必须包含汉字,4-10位长度)',
             trigger: ['blur', 'change']
         }],
     }
@@ -229,8 +229,8 @@ const { pageDto, taskMgmtVO, form, rules } = toRefs(data);
 
 // 列显隐信息
 const columns = ref([
-    { key: 0, label: `类型标识`, visible: true },
-    { key: 1, label: `类型名称`, visible: true },
+    { key: 0, label: `业务类别`, visible: true },
+    { key: 1, label: `流程名称`, visible: true },
     { key: 2, label: `流程分类`, visible: true },
     { key: 3, label: `备注`, visible: true },
     { key: 4, label: `创建时间`, visible: true }

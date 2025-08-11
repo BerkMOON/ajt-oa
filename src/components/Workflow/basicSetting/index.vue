@@ -18,12 +18,12 @@
             </el-form-item> -->
 
 
-            <el-form-item v-if="!copyOpt" label="类型标识" prop="formCode">
+            <el-form-item v-if="!copyOpt" label="业务类别" prop="formCode">
                 <el-input v-model="form.formCode" :disabled="true" :style="{ width: '100%' }" />
             </el-form-item>
 
-            <el-form-item v-else label="类型标识" prop="formCode">
-                <el-select filterable v-model="form.formCode" placeholder="请选类型标识" :style="{ width: '100%' }">
+            <el-form-item v-else label="业务类别" prop="formCode">
+                <el-select filterable v-model="form.formCode" placeholder="请选业务类别" :style="{ width: '100%' }">
                     <el-option v-for="(item, index) in formCodeOptions" :key="index" :label="item.value"
                         :value="item.key">
                         <span style="float: left">【{{ item.key }}】 {{ item.value }}</span>
@@ -47,11 +47,10 @@
                 <el-input v-model="form.bpmnName" placeholder="请输入审批名称" :style="{ width: '100%' }" readonly />
             </el-form-item>
 
-            <el-form-item label="审批人去重" prop="deduplicationType">
-                <el-select v-model="form.deduplicationType" placeholder="请选择去重类型" :style="{ width: '100%' }">
-                    <el-option v-for="(item, index) in duplicateOptions" :key="index" :label="item.label"
-                        :value="item.value"></el-option>
-                </el-select>
+            <el-form-item label="同一人只审批一次" prop="deduplicationType">
+                <el-radio-group v-model="form.deduplicationType" style="display: inline-block;">
+                    <el-radio v-for="(item, index) in duplicateOptions" :label="item.value" :key="index">{{ item.label }}</el-radio>
+                </el-radio-group>
             </el-form-item>
 
             <!-- <el-form-item label="启用流程" prop="effectiveStatus">
@@ -93,10 +92,7 @@ let duplicateOptions = [{
     "label": "不去重",
     "value": 1
 }, {
-    "label": "前去重",
-    "value": 2
-}, {
-    "label": "后去重",
+    "label": "去重",
     "value": 3
 }];
 

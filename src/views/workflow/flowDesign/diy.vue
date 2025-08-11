@@ -19,9 +19,9 @@
                 </div>
             </div>
             <div class="fd-nav-right">
-                <button type="button" class="fd-btn button-publish" @click="previewJson">
+                <!-- <button type="button" class="fd-btn button-publish" @click="previewJson">
                     <span>预览json</span>
-                </button>
+                </button> -->
                 <button type="button" class="fd-btn button-publish" @click="publish">
                     <span>发 布</span>
                 </button>
@@ -146,7 +146,6 @@ const previewJson = () => {
 }
 
 .fd-nav .step {
-    width: 140px;
     line-height: 100%;
     padding-left: 30px;
     padding-right: 30px;
