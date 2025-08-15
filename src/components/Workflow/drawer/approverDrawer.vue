@@ -149,9 +149,9 @@
                 <form-perm-conf v-if="formStepShow" default-perm="R" v-model:formItems="formItems"
                     @changePermVal="changePermVal" />
             </el-tab-pane>
-            <el-tab-pane lazy label="通知设置" name="noticeStep">
+            <!-- <el-tab-pane lazy label="通知设置" name="noticeStep">
                 <notice-conf v-if="noticeStepShow" :formData="templateVos" @changeFlowMsgSet="handleFlowMsgSet" />
-            </el-tab-pane>
+            </el-tab-pane> -->
         </el-tabs>
         <div class="demo-drawer__footer clear">
             <el-button type="primary" @click="saveApprover">确 定</el-button>
