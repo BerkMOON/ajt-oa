@@ -7,6 +7,7 @@
  */
 import http from "@/utils/axios";
 import Cookies from "js-cookie";
+import request from '@/utils/request'
 let baseUrl = import.meta.env.VITE_APP_BASE_API;
 const headers = {
   Userid: Cookies.get("userId"),
@@ -249,4 +250,24 @@ export function getStartUserChooseModules(formCode) {
     `${baseUrl}/bpmnBusiness/getStartUserChooseModules?formCode=${formCode}`,
     { headers }
   );
+}
+
+/**
+ * 绑定附件到流程实例
+ * @param {*} data - 包含 processId 和 attachments 的数据
+ * @returns
+ */
+export function bindAttachmentsToProcess(data) {
+  return request({
+    url: '/attach/batch',
+    method: 'post',
+    data
+  })
+}
+
+export function getAttachmentList(processNumber) {
+  return request({
+    url: `/attach/getAttachments/${processNumber}`,
+    method: 'get',
+  })
 }

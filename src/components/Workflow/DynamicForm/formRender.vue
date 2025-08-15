@@ -2,7 +2,9 @@
   <div class="form-container">
     <v-form-render ref="vFormRef" :form-json="formJson" :form-data="formData" :option-data="optionData">
     </v-form-render>
-    <el-button v-if="!isPreview && props.showSubmit" type="primary" @click="submitForm">提交</el-button>
+    
+    
+    <el-button v-if="!isPreview && props.showSubmit" class="submit-btn" type="primary" @click="submitForm">提交</el-button>
     <div style="margin-top: 20px;">
       <TagApproveSelect v-if="hasChooseApprove == 'true'" v-model:formCode="formCode"
         @chooseApprove="chooseApprovers" />
@@ -43,7 +45,7 @@ let props = defineProps({
   isPreview: {//是否预览
     type: Boolean,
     default: true,
-  }
+  },
 });
 /* 注意：formJson是指审批内容设计器导出的json，此处演示的formJson只是一个空白表单json！！ */
 const formJson = reactive(JSON.parse(props.lfFormData || "{}"));//表单字段渲染
@@ -139,9 +141,6 @@ onMounted(() => {
 })
 const submitForm = () => {
   vFormRef.value.getFormData().then(res => {
-    //replaceEmptyStringWithNull(res);
-    //res["select81554"] = null;
-    //console.log("Form Validation===", JSON.stringify(res, null, 2))
     proxy.$emit("handleBizBtn", JSON.stringify(res))
   }).catch(error => {
     proxy.$modal.msgError(error);
@@ -223,5 +222,13 @@ defineExpose({
   bottom: 0;
   right: 0;
   margin: auto;
+  display: flex;
+  flex-direction: column;
 }
+
+.submit-btn {
+  margin: 0 auto;
+  width: 100px;
+}
+
 </style>

@@ -66,24 +66,26 @@ export default defineConfig(({ mode, command }) => {
       port: 80,
       host: true,
       open: true,
+      allowedHosts: ['ajt-oa-test.ai-kaka.com'],
       proxy: {
         // https://cn.vitejs.dev/config/#server-proxy
-        "/dev-api": {
-          target: baseUrl,
-          changeOrigin: true,
-          rewrite: (p) => p.replace(/^\/dev-api/, ""),
-        },
-        // springdoc proxy
-        "^/v3/api-docs/(.*)": {
-          target: baseUrl,
-          changeOrigin: true,
-        },
-        // '/api': {
-        //   // 标识需要进行转换的请求的url
-        //   target: 'http://47.120.54.56:7002',
-        //   changeOrigin: true, // 允许域名进行转换
-        //   rewrite: (p) => p.replace(/^\/api/, ""),
+        // "/dev-api": {
+        //   target: baseUrl,
+        //   changeOrigin: true,
+        //   rewrite: (p) => p.replace(/^\/dev-api/, ""),
         // },
+        // // springdoc proxy
+        // "^/v3/api-docs/(.*)": {
+        //   target: baseUrl,
+        //   changeOrigin: true,
+        // },
+        '/api': {
+          // 标识需要进行转换的请求的url
+          //   target: 'http://192.168.8.227:7002',
+          target: 'http://47.121.134.143:7002',
+          changeOrigin: true, // 允许域名进行转换
+          rewrite: (p) => p.replace(/^\/api/, ""),
+        },
       },
     },
     css: {

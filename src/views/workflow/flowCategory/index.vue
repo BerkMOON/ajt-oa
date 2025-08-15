@@ -1,7 +1,7 @@
 <template>
     <div class="app-container">
         <el-tabs v-model="activeName" @tab-click="handleClickTab">
-            <el-tab-pane label="流程分类(LF)" name="LFTab">
+            <!-- <el-tab-pane label="流程分类" name="LFTab"> -->
                 <div class="query-box">
                     <el-form :model="taskMgmtVO" ref="queryRef" :inline="true" v-show="showSearch">
                         <el-form-item label="关键字" prop="description">
@@ -78,8 +78,8 @@
                 </div>
                 <pagination v-show="total > 0" :total="total" v-model:page="pageDto.page"
                     v-model:limit="pageDto.pageSize" @pagination="getLFPageList" />
-            </el-tab-pane>
-            <el-tab-pane label="流程分类(DIY)" name="DIYTab">
+            <!-- </el-tab-pane> -->
+            <!-- <el-tab-pane label="流程分类(DIY)" name="DIYTab">
                 <div class="query-box">
                     <el-row :gutter="10" class="mb8">
                         <el-col :span="1.5">
@@ -137,7 +137,7 @@
                         </el-table-column>
                     </el-table>
                 </div>
-            </el-tab-pane>
+            </el-tab-pane> -->
         </el-tabs>
         <!-- 添加业务类别 -->
         <el-dialog :title="title" v-model="openForm" append-to-body>
