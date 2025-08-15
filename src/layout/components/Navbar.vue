@@ -25,7 +25,7 @@
 
       <el-dropdown @command="handleCommand" class="avatar-container right-menu-item hover-effect" trigger="hover">
         <div class="avatar-wrapper">
-          <span class="user-avatar" >{{ userStore.nickName.slice(-2) }}</span>
+          <span class="user-avatar" >{{ userStore.nickName?.slice(-2) }}</span>
           <span class="user-nickname">{{ userStore.nickName }}</span>
         </div>
         <template #dropdown>

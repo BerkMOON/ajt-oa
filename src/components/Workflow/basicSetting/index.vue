@@ -148,7 +148,7 @@ const form = reactive({
   formCode: "",
   remark: "",
   deduplicationType: 1,
-  effectiveStatus: true,
+  effectiveStatus: false,
 });
 // 复制操作 监听formCode的变化
 watch(

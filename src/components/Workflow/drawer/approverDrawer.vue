@@ -9,14 +9,14 @@
                     <div class="approver_content">
                         <div>
                             <el-radio-group v-model="approverConfig.setType" class="clear" @change="changeType">
-                                <el-radio v-for="({ value, label }) in setTypes" :value="value">{{ label
+                                <el-radio v-for="({ value, label }, index) in setTypes" :key="index" :value="value">{{ label
                                     }}</el-radio>
                             </el-radio-group>
                         </div>
                         <div v-show="approverConfig.setType == 5">
                             <el-button type="primary" plain icon="Plus" @click="addApprover">添加/修改人员</el-button>
                             <div class="gap-2">
-                                <el-tag v-for="(item, index) in approverConfig.nodeApproveList" :key="item.targetId"
+                                <el-tag v-for="(item) in approverConfig.nodeApproveList" :key="item.targetId"
                                     size="large" closable
                                     @close="$func.removeEle(approverConfig.nodeApproveList, item, 'targetId')">
                                     {{ item.name }}
@@ -27,7 +27,7 @@
                         <div v-show="approverConfig.setType == 4">
                             <el-button type="primary" plain icon="Plus" @click="addRoleApprover">添加/修改角色</el-button>
                             <div class="gap-2">
-                                <el-tag v-for="(item, index) in approverConfig.nodeApproveList" :key="item.targetId"
+                                <el-tag v-for="(item) in approverConfig.nodeApproveList" :key="item.targetId"
                                     size="large" closable
                                     @close="$func.removeEle(approverConfig.nodeApproveList, item, 'targetId')">
                                     {{ item.name }}
@@ -38,7 +38,7 @@
                         <div v-show="approverConfig.setType == 14">
                             <el-button type="primary" @click="addRoleApprover">添加/修改部门</el-button>
                             <div class="gap-2">
-                                <el-tag v-for="(item, index) in approverConfig.nodeApproveList" :key="item.targetId"
+                                <el-tag v-for="(item) in approverConfig.nodeApproveList" :key="item.targetId"
                                     size="large" closable
                                     @close="$func.removeEle(approverConfig.nodeApproveList, item, 'targetId')">
                                     {{ item.name }}
@@ -105,7 +105,7 @@
                 <p>【审批页面】按钮权限显示控制</p>
                 <el-checkbox-group class="clear" v-model="checkApprovalPageBtns">
                     <el-checkbox style="margin: 6px 0;width: 100%;height: 45px;" border
-                        v-for="opt in approvalPageButtons" :value="opt.value" :disabled="opt.type === 'default'"
+                        v-for="opt in approvalPageButtons" :key="opt.value" :value="opt.value" :disabled="opt.type === 'default'"
                         @change="handleCheckedButtonsChange(opt.value)">
                         【{{ opt.label }}】
                         <span class="opt-description">
