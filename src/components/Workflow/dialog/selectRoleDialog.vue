@@ -99,7 +99,7 @@ watch(() => props.visible, (newVal) => {
 // 查询表数据
 function getList() {
   getRoleList(queryParams).then(res => {
-    roleList.value = res.data.map(item => {
+    roleList.value = res.data.filter(item => item.name !== '超级管理员').map(item => {
       return {
         roleId: item.id,
         roleName: item.name,

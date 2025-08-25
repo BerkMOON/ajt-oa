@@ -29,13 +29,6 @@
                   {{ scope.row.userName }}
                 </template>
               </el-table-column>
-              <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
-              <el-table-column label="状态" align="center" prop="status">
-                <template #default="scope">
-                  <el-tag size="default">
-                    {{ scope.row.status == "0" ? "正常" : "停用" }}</el-tag>
-                </template>
-              </el-table-column>
             </el-table>
           </el-col>
           <el-col :span="24">
@@ -131,12 +124,10 @@ const getPageList = () => {
     loading.value = false;
     total.value = res.pagination.totalCount;
     pageDto.value.page = res.pagination.page;
-    userList.value = res.data.map((item) => {
+    userList.value = res.data.filter(item => item.name !== '超级管理员').map((item) => {
       return {
         userId: item.id,
         userName: item.name,
-        email: "574427343@qq.com",
-        status: 0, // 0: 正常, 1: 停用
       };
     });
   }).catch((res) => {

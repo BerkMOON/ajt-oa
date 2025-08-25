@@ -6,8 +6,12 @@
                <el-input v-model="taskMgmtVO.processNumber" placeholder="请输入关键字" clearable style="width: 200px"
                   @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="流程描述" prop="description">
+            <el-form-item label="流程发起人" prop="description">
                <el-input v-model="taskMgmtVO.description" placeholder="请输入关键字" clearable style="width: 200px"
+                  @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item label="流程类型" prop="processTypeName">
+               <el-input v-model="taskMgmtVO.processTypeName" placeholder="请输入关键字" clearable style="width: 200px"
                   @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
@@ -23,20 +27,16 @@
       </div>
       <div class="table-box">
          <el-table v-loading="loading" :data="dataList">
-            <el-table-column label="流程类型" align="center" prop="processKey" :show-overflow-tooltip="true">
-               <template #default="item"> {{ substringHidden(item.row.processKey) }}
-                  <el-tooltip v-if="item.row.isOutSideProcess" content="外部(第三方)业务方表单接入流程引擎" placement="top">
-                     <el-tag type="warning" round>OUT</el-tag>
-                  </el-tooltip>
-               </template>
-            </el-table-column>
-            <el-table-column label="流程编号" align="center" prop="processNumber" :show-overflow-tooltip="true">
-               <template #default="item">
-                  {{ substringHidden(item.row.processNumber) }}
-               </template>
-            </el-table-column>
+            <el-table-column label="审核标题" align="center" prop="processTitle" />
+            
+            <el-table-column label="发起部门" align="center" prop="deptName"  />
 
-            <el-table-column label="流程描述" align="center" prop="description" :show-overflow-tooltip="true" />
+            <el-table-column label="流程类型" align="center" prop="processTypeName"/>
+
+            <el-table-column label="流程发起人" align="center" prop="nickname" />
+
+            <el-table-column label="流程编号" align="center" prop="processNumber"/>
+
             <el-table-column label="状态" align="center" prop="effectiveStatus">
                <template #default="item">
                   <el-tag>{{ item.row.taskState }}</el-tag>
@@ -66,7 +66,7 @@
 </template>
 
 <script setup>
-import { getMyRequestlistPage } from "@/api/workflow/index";
+import { getMyRequestlistPage, getTitleInfos } from "@/api/workflow/index";
 import previewDrawer from "@/views/workflow/components/previewDrawer.vue";
 import { useStore } from '@/store/modules/workflow';
 const { proxy } = getCurrentInstance();
@@ -107,16 +107,41 @@ const { pageDto, taskMgmtVO } = toRefs(data);
 /** 查询岗位列表 */
 async function getList() {
    loading.value = true;
-   await getMyRequestlistPage(pageDto.value, taskMgmtVO.value).then(response => {
-      //console.log('response=========',JSON.stringify(response));
-      dataList.value = response.data;
+   try {
+      const response = await getMyRequestlistPage(pageDto.value, taskMgmtVO.value);
+      
+      if (response.data && response.data.length > 0) {
+         // 获取所有processNumber用于查询标题
+         const processNumberList = response.data.map(item => item.processNumber);
+         
+         // 并行请求标题信息
+         const titleResponse = await getTitleInfos({ processNumberList });
+         
+         // 将标题信息合并到数据中
+         if (titleResponse.code === 200 && titleResponse.titleInfoList) {
+            dataList.value = response.data.map(item => {
+               const titleInfo = titleResponse.titleInfoList.find(title => title.processNumber === item.processNumber);
+               return {
+                  ...item,
+                  processTitle: titleInfo ? titleInfo.title : '',
+                  deptName: titleInfo ? titleInfo.deptName : '',
+                  nickname: titleInfo ? titleInfo.nickname : ''
+               };
+            });
+         } else {
+            dataList.value = response.data;
+         }
+      } else {
+         dataList.value = response.data || [];
+      }
+      
       total.value = response.pagination.totalCount;
       loading.value = false;
-   }).catch((r) => {
+   } catch (error) {
       loading.value = false;
-      console.log(r);
-      proxy.$modal.msgError("加载列表失败:" + r.message);
-   });
+      console.log(error);
+      proxy.$modal.msgError("加载列表失败:" + error.message);
+   }
 }
 
 /** 发起请求 */
@@ -148,3 +173,8 @@ function handlePreview(row) {
 }
 getList();
 </script>
+<style scoped lang="scss">
+.app-container {
+  height: 100%;
+}
+</style>

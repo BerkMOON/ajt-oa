@@ -19,7 +19,7 @@
 .demo-drawer__content {
   display: flex !important;
   flex-direction: column !important;
-  height: 85vh !important;
+  height: calc(-150px + 100vh) !important;
 }
 
 .drawer_content {
@@ -38,6 +38,7 @@
   position: fixed;
   bottom: 0;
   width: 670px;
+  background-color: #fff;
 }
 
 .demo-drawer__footer .el-button {

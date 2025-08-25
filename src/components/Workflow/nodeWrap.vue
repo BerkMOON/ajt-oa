@@ -401,6 +401,7 @@ const resetConditionNodesTitle = (conditionNode, len) => {
  */
 const setNodeInfo = (index) => {
     var { nodeType } = props.nodeConfig;
+    console.log(props.nodeConfig)
     if (nodeType == 1) {
         setPromoter(true);
         setFlowPermission({
@@ -408,6 +409,7 @@ const setNodeInfo = (index) => {
             flag: false,
             id: _uid,
         });
+        // console.log('props.flowPermission==', props.flowPermission)
     } else if (nodeType == 4) {
         setApprover(true);
         setApproverConfig({

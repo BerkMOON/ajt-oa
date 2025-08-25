@@ -35,14 +35,23 @@
               >
                 <div class="card-content pointer">
                   <div>
-                    <p class="card-title">
-                      [{{ item.isLowCodeFlow ? "LF" : "DIY" }}]
-                      {{ item.processTypeName }}
+                    <p v-if="item.title" class="card-title">
+                      {{ item.title }}
                     </p>
                     <p class="card-detail">
+                      <span>审核发起部门：</span>
+                      <span class="card-reason">{{ item.deptName }}</span>
+                    </p>
+                    <p class="card-detail">
+                      <span>审核类型：</span>
+                      <span class="card-reason">{{
+                        item.processTypeName
+                      }}</span>
+                    </p>
+                    <!-- <p class="card-detail">
                       <span style="width: 40px">描述：</span>
                       <span class="card-reason">{{ item.description }}</span>
-                    </p>
+                    </p> -->
                     <p class="card-detail">
                       <span>流程编号：</span>
                       <span class="card-reason">{{
@@ -126,7 +135,9 @@
               </el-tab-pane>
               <el-tab-pane label="附件" name="attachments">
                 <div v-if="activeName === 'attachments'">
-                  <AttachmentList :process-number="approveFormDataConfig?.processNumber" />
+                  <AttachmentList
+                    :process-number="approveFormDataConfig?.processNumber"
+                  />
                 </div>
               </el-tab-pane>
               <el-tab-pane label="流程预览" name="flowReview">
@@ -148,7 +159,7 @@ import FlowStepTable from "@/components/Workflow/Preview/flowStepTable.vue";
 import ReviewWarp from "@/components/Workflow/Preview/reviewWarp.vue";
 import ApporveForm from "./components/approveForm.vue";
 import AttachmentList from "@/components/AttachmentList/index.vue";
-import { getPenddinglistPage } from "@/api/workflow/index";
+import { getPenddinglistPage, getTitleInfos } from "@/api/workflow/index";
 import { getDateDiff } from "@/utils/antflow/hsharpUtils";
 const { proxy } = getCurrentInstance();
 import { useStore } from "@/store/modules/workflow";
@@ -189,17 +200,42 @@ async function handleQuery() {
 /** 查询岗位列表 */
 async function getList() {
   loading.value = true;
-  await getPenddinglistPage(pageDto.value, taskMgmtVO.value)
-    .then((response) => {
-      dataList.value = response.data;
-      total.value = response.pagination.totalCount;
-      loading.value = false;
-    })
-    .catch((r) => {
-      loading.value = false;
-      console.log(r);
-      proxy.$modal.msgError("加载列表失败:" + r.message);
-    });
+  try {
+    const response = await getPenddinglistPage(pageDto.value, taskMgmtVO.value);
+
+    if (response.data && response.data.length > 0) {
+      // 获取所有processNumber用于查询标题
+      const processNumberList = response.data.map((item) => item.processNumber);
+
+      // 并行请求标题信息
+      const titleResponse = await getTitleInfos({ processNumberList });
+
+      // 将标题信息合并到数据中
+      if (titleResponse.code === 200 && titleResponse.titleInfoList) {
+        dataList.value = response.data.map((item) => {
+          const titleInfo = titleResponse.titleInfoList.find(
+            (title) => title.processNumber === item.processNumber
+          );
+          return {
+            ...item,
+            title: titleInfo ? titleInfo.title : "",
+            deptName: titleInfo ? titleInfo.deptName : "",
+          };
+        });
+      } else {
+        dataList.value = response.data;
+      }
+    } else {
+      dataList.value = response.data || [];
+    }
+
+    total.value = response.pagination.totalCount;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+    console.log(error);
+    proxy.$modal.msgError("加载列表失败:" + error.message);
+  }
 }
 /**
  * 刷新列表
@@ -402,6 +438,25 @@ window.onload = function () {
   color: #222;
   font-weight: 500;
   margin-left: 2px;
+}
+
+.card-title-info {
+  display: flex;
+  align-items: center;
+  color: #222;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.card-title-text {
+  color: #409eff;
+  font-weight: 500;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 4px;
+  display: block;
 }
 
 .card-user {

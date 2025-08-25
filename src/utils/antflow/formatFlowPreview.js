@@ -49,6 +49,8 @@ export class FormatPreviewUtils {
       ? nodeObj.nodePropertyName
       : nodeObj.nodeDisplayName;
     if (nodeObj.nodeType == 1) return nodeObj.nodeDisplayName;
+    if (nodeObj.nodeProperty == 4) return this.extractRoleName(nodeObj.nodeDisplayName); // 是指定角色时
+    if (nodeObj.nodeProperty == 5) return nodeObj.nodeDisplayName; // 是指定人员
     if (isEmptyArray(arr)) return nodeNameStr;
     let strApprovers = arr
       .map((item) => {
@@ -186,5 +188,13 @@ export class FormatPreviewUtils {
       }
     }
     return false;
+  }
+
+  static extractRoleName(text) {
+    const match = text.match(/\((.*?)\)/);
+    if (!match) return null;
+    
+    const content = match[1];
+    return content.endsWith('员') ? content.slice(0, -1) : content;
   }
 }

@@ -51,7 +51,7 @@ router.beforeEach((to, from, next) => {
             useUserStore()
               .logOut()
               .then(() => {
-                ElMessage.error("失败===" + err);
+                ElMessage.error("登录状态已过期，请重新登录");
                 next({ path: "/" });
               });
           });

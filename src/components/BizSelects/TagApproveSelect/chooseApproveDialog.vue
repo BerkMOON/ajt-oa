@@ -26,13 +26,6 @@
           </template>
         </el-table-column>
         <el-table-column label="用户名称" prop="userName" :show-overflow-tooltip="true" />
-        <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
-        <el-table-column label="状态" align="center" prop="status">
-          <template #default="scope">
-            <el-tag size="default">
-              {{ scope.row.status === "0" ? "正常" : "停用" }}</el-tag>
-          </template>
-        </el-table-column>
       </el-table>
     </el-radio-group>
     <template #footer>
@@ -114,8 +107,6 @@ const getPageList = async () => {
       return {
         userId: item.id,
         userName: item.name,
-        email: "574427343@qq.com",
-        status: 1,
       };
     });
   }).catch((res) => {

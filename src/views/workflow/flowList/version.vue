@@ -24,7 +24,7 @@
             <el-table-column label="流程名称" align="center" prop="formCodeDisplayName" :show-overflow-tooltip="true" />
             <el-table-column label="版本编号" align="center" prop="bpmnCode" :show-overflow-tooltip="true" />
             <el-table-column label="版本名称" align="center" prop="bpmnName" :show-overflow-tooltip="true" />
-            <el-table-column label="流程分类" align="center" prop="isLowCodeFlow">
+            <!-- <el-table-column label="流程分类" align="center" prop="isLowCodeFlow">
                <template #default="item">
                   <el-tooltip v-if="item.row.isLowCodeFlow != 1" content="自定义表单+审批环节设计器" placement="top">
                      <el-tag type="warning" round>DIY</el-tag>
@@ -33,7 +33,7 @@
                      <el-tag type="success" round>LF</el-tag>
                   </el-tooltip>
                </template>
-            </el-table-column>
+            </el-table-column> -->
             <el-table-column label="是否去重" align="center" prop="deduplicationType" width="80">
                <template #default="item">
                   {{ item.row.deduplicationType == 1 ? '否' : '是' }}

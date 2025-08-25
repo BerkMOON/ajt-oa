@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-row :gutter="20">
-      <splitpanes :horizontal="appStore.device === 'mobile'" class="default-theme">
+      <splitpanes :horizontal="appStore.device === 'mobile'" class="default-theme" style="height: calc(100vh - 140px);">
         <!--部门数据-->
         <pane size="16">
           <el-col>
@@ -15,7 +15,7 @@
         </pane>
         <!--用户数据-->
         <pane size="84">
-          <el-col>
+          <el-col style="height: 100%; display: flex; flex-direction: column;">
             <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
               <el-form-item label="用户名称" prop="userName">
                 <el-input v-model="queryParams.userName" placeholder="请输入用户名称" clearable style="width: 240px" @keyup.enter="handleQuery" />
@@ -219,9 +219,11 @@ import useAppStore from '@/store/modules/app'
 import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect } from "@/api/system/user"
 import { Splitpanes, Pane } from "splitpanes"
 import "splitpanes/dist/splitpanes.css"
+import useUserStore from "@/store/modules/user"
 
 const router = useRouter()
 const appStore = useAppStore()
+const userStore = useUserStore()
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable, sys_user_sex } = proxy.useDict("sys_normal_disable", "sys_user_sex")
 
@@ -302,10 +304,16 @@ watch(deptName, val => {
 /** 查询用户列表 */
 function getList() {
   loading.value = true
-  listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(res => {
+  listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
+    const isSuperAdmin = userStore.name.includes('superadmin')
+    if (!isSuperAdmin) {
+      userList.value = response.rows.filter(role => role.userName !== 'superadmin')
+      total.value = userList.value.length
+    } else {
+      userList.value = response.rows
+      total.value = response.total
+    }
     loading.value = false
-    userList.value = res.rows
-    total.value = res.total
   })
 }
 

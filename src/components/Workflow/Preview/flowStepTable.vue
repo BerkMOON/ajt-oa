@@ -29,7 +29,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { approveButtonColor } from '@/utils/antflow/const';
-import { getBpmVerifyInfoVos } from '@/api/workflow/index';
+import { getBpmVerifyInfoVos, getUserInfos } from '@/api/workflow/index';
 import { useStore } from '@/store/modules/workflow'
 let store = useStore()
 let activityList = ref(null);
@@ -42,18 +42,57 @@ onMounted(async () => {
 const getPreviewData = async () => {
     let param = instanceViewConfig1.value;
     let resData = await getBpmVerifyInfoVos(param);
-    loading.value = false;
+    
     if (resData.code == 200) {
-        activityList.value = resData.data.map(c => {
-            return {
+        // 收集所有需要查询的用户ID
+        const userIdList = resData.data
+            .map((c, index) => {
+                const userId = c.verifyUserId || c.verifyUserIds?.[0];
+                return userId && index ? userId : null;
+            })
+            .filter(Boolean);
+        
+        // 批量获取用户信息
+        let userInfoMap = new Map();
+        if (userIdList.length > 0) {
+            try {
+                const userInfoResponse = await getUserInfos({ userIdList });
+                if (userInfoResponse.code === 200 && userInfoResponse.userInfoList) {
+                    userInfoResponse.userInfoList.forEach(userInfo => {
+                        if (userInfo.deptName) {
+                            userInfoMap.set(String(userInfo.userId), userInfo.deptName);
+                        }
+                    });
+                }
+            } catch (error) {
+                console.warn('批量获取用户部门信息失败:', error);
+            }
+        }
+        
+        // 处理每个审批节点数据
+        const processedData = resData.data.map((c, index) => {
+            let processedItem = {
                 ...c,
                 type: approveButtonColor[c.verifyStatus],
                 size: c.verifyStatus == 99 ? 'large' : 'default',
                 verifyStatusName: c.verifyStatusName ? c.verifyStatusName : (c.taskName != '流程结束' ? '未处理' : '结束'),
                 remark: c.verifyDesc
+            };
+            
+            const userId = c.verifyUserId || c.verifyUserIds?.[0];
+            // 如果有verifyUserId，使用批量获取的部门信息替换verifyUserName
+            console.log(userId, index, userInfoMap)
+            if (userId && index && userInfoMap.has(userId)) {
+                processedItem.verifyUserName = userInfoMap.get(userId);
             }
-        })
-    };
+            
+            return processedItem;
+        });
+        
+        activityList.value = processedData;
+    }
+    
+    loading.value = false;
 };
 
 </script>

@@ -35,16 +35,9 @@
                         </el-table-column>
                         <el-table-column label="流程名称" align="center" prop="value" v-if="columns[1].visible"
                             :show-overflow-tooltip="true" />
-                        <el-table-column label="流程分类" align="center" prop="type" v-if="columns[2].visible"
-                            :show-overflow-tooltip="true">
-                            <template #default="item">
-                                <el-tag v-if="item.row.type === 'LF'" type="success">{{ item.row.type }}</el-tag>
-                                <el-tag v-else type="warning">{{ item.row.type }}</el-tag>
-                            </template>
-                        </el-table-column>
-                        <el-table-column label="备注" align="center" prop="remark" v-if="columns[3].visible"
+                        <el-table-column label="备注" align="center" prop="remark" v-if="columns[2].visible"
                             :show-overflow-tooltip="true" />
-                        <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[4].visible">
+                        <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[3].visible">
                             <template #default="scope">
                                 <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}') }}</span>
                             </template>
@@ -231,9 +224,8 @@ const { pageDto, taskMgmtVO, form, rules } = toRefs(data);
 const columns = ref([
     { key: 0, label: `业务类别`, visible: true },
     { key: 1, label: `流程名称`, visible: true },
-    { key: 2, label: `流程分类`, visible: true },
-    { key: 3, label: `备注`, visible: true },
-    { key: 4, label: `创建时间`, visible: true }
+    { key: 2, label: `备注`, visible: true },
+    { key: 3, label: `创建时间`, visible: true }
 ]);
 onMounted(async () => {
     getLFPageList();

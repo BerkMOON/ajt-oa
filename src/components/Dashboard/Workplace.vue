@@ -4,7 +4,7 @@
             <el-card>
                 <template v-slot:header>
                     <div class="clearfix">
-                        <span>低代码自定义表单流程
+                        <span>审批流程
                             <el-tooltip placement="right">
                                 <template #content>
                                     <span>
@@ -23,12 +23,12 @@
                 </template>
                 <el-scrollbar>
                     <el-row :gutter="5" style="max-height:70vh;">
-                        <el-col :lg="8" :md="12" :sm="12" :xs="24" v-for="(item, index) in lfFlowList">
+                        <el-col :lg="8" :md="12" :sm="12" :xs="24" v-for="(item, index) in lfFlowList" :key="index">
                             <el-card shadow="always" class="card-col" @click="handleStart(item)">
-                                <div slot="title">
+                                <div>
                                     <div class="card-icon">
                                         <el-avatar size="large">
-                                            <img :src="item.IconUrl" />
+                                            <div>审批</div>
                                         </el-avatar>
                                     </div>
                                     <div class="card-title">
@@ -52,17 +52,13 @@
 <script setup>
 import { ref, onMounted, getCurrentInstance } from 'vue'
 import { getLFActiveFormCodePageList } from "@/api/workflow/lowcodeApi"
-import { getOutSideFormCodePageList } from "@/api/workflow/outsideApi"
 const { proxy } = getCurrentInstance();
-let worlflowList = ref([]);
 let lfFlowList = ref([]);
-let outsideFlowList = ref([]);
 const lfTotal = ref(0);
-const outsideTotal = ref(0);
 const data = reactive({
     lfPageDto: {
         page: 1,
-        pageSize: 28
+        pageSize: 20
     },
     lfVO: {
         processState: 1,
@@ -76,7 +72,7 @@ const data = reactive({
         description: undefined
     }
 });
-const { lfPageDto, lfVO, outsidePage, outsideVO } = toRefs(data);
+const { lfPageDto, lfVO } = toRefs(data);
 
 let statusColor = {
     "LEAVE_WMA": 'leave',
@@ -91,7 +87,6 @@ onMounted(async () => {
     proxy.$modal.loading();
     await getLFFormCodePageList();
     proxy.$modal.closeLoading();
-    await getOutSideFormCodeList();
 })
 /**
  * 获取低代码表单FormCode Page List
@@ -115,29 +110,6 @@ async function getLFFormCodePageList() {
     });
 }
 
-/**
- * 获取三方接入FormCode Page List
- */
-async function getOutSideFormCodeList() {
-    await getOutSideFormCodePageList(outsidePage.value, outsideVO.value).then((res) => {
-        if (res.code == 200) {
-            const totalData = res.data.map(c => {
-                return {
-                    formCode: c.formCode,
-                    title: c.bpmnName,
-                    formType: 'outside',
-                    applicationId: c.applicationId,
-                    hasChooseApprove: false,
-                    description: c.bpmnName + c.remark + '流程办理',
-                    IconUrl: getAssetsFile("jiejing")
-                }
-            });
-            outsideFlowList.value = totalData;
-            outsideTotal.value = res.pagination.totalCount;
-        }
-    });
-}
-
 function handleStart(row) {
     const params = {
         formType: row.formType,
@@ -146,16 +118,7 @@ function handleStart(row) {
     };
     proxy.$tab.openPage({ path: "/flowTask/startFlow", query: params });
 }
-function handleOutSide(row) {
-    const params = {
-        ft: row.formType,
-        fc: row.formCode,
-        appid: row.applicationId,
-        ha: row.hasChooseApprove,
-        fcname: encodeURIComponent(row.title)
-    };
-    proxy.$tab.openPage({ path: "/flowTask/startOutside", query: params });
-}
+
 function getAssetsFile(pathUrl) {
     return new URL(`../../assets/images/work/${pathUrl}.png`, import.meta.url).href;
 } 

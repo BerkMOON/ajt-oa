@@ -55,7 +55,9 @@ const getFlowPreviewList = async (objData) => {
                 proxy.$modal.msgError(res.errMsg || '获取流程预览失败');
                 return;
             } else {
+                console.log(res.data);
                 let formatData = FormatPreviewUtils.formatSettings(res.data);
+                console.log(formatData);
                 nodeConfig.value = formatData;
             }
         })

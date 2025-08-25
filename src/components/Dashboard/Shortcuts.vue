@@ -67,7 +67,7 @@ const getTodo = () => {
         todoFrom.value = res.data;
     }).catch((err) => {
         if (err && err.msg)
-            console.log("获取todolist失败=" + JSON.stringify(err.msg));
+            console.log("获取todolist失败" + JSON.stringify(err.msg));
     })
 }
 getTodo();

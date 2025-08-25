@@ -66,7 +66,7 @@ export default defineConfig(({ mode, command }) => {
       port: 80,
       host: true,
       open: true,
-      allowedHosts: ['ajt-oa-test.ai-kaka.com'],
+      allowedHosts: ['test.ajtoa.com'],
       proxy: {
         // https://cn.vitejs.dev/config/#server-proxy
         // "/dev-api": {
@@ -81,8 +81,8 @@ export default defineConfig(({ mode, command }) => {
         // },
         '/api': {
           // 标识需要进行转换的请求的url
-          //   target: 'http://192.168.8.227:7002',
-          target: 'http://47.121.134.143:7002',
+        //   target: 'http://192.168.8.227:7002',
+          target: 'https://test.ajtoa.com/api',
           changeOrigin: true, // 允许域名进行转换
           rewrite: (p) => p.replace(/^\/api/, ""),
         },

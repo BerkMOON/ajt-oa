@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # 环境配置
-PROD_SERVER_HOST="8.136.123.166"
-PROD_SSH_KEY="/Users/berk/Downloads/pem/server.pem"
-TEST_SERVER_HOST="47.120.54.56"
-TEST_SSH_KEY="/Users/berk/Downloads/pem/nginx_admin.pem"
+PROD_SERVER_HOST="123.57.200.92"
+PROD_SSH_KEY="/Users/berk/Downloads/pem/ajtoa.pem"
+TEST_SERVER_HOST="59.110.38.103"
+TEST_SSH_KEY="/Users/berk/Downloads/pem/ajtoa.pem"
 
 # 设置密钥文件权限
 echo "设置密钥权限..."

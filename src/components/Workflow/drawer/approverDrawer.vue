@@ -319,15 +319,6 @@ const closeDrawer = () => {
 const changePermVal = (data) => {
     approverConfig.value.lfFieldControlVOs = data;
 }
-/**消息设置 */
-const handleFlowMsgSet = (data) => {
-    approverConfig.value.templateVos = !proxy.isEmpty(data) ? [data] : [];
-    store.setApproverConfig({
-        value: approverConfig1.value.value,
-        flag: true,
-        id: approverConfig1.value.id
-    })
-}
 /**
  * 切换tab
  * @param tab 当前tab

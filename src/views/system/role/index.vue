@@ -244,10 +244,12 @@
 <script setup name="Role">
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole, deptTreeSelect } from "@/api/system/role"
 import { roleMenuTreeselect, treeselect as menuTreeselect } from "@/api/system/menu"
+import useUserStore from "@/store/modules/user"
 
 const router = useRouter()
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable")
+const userStore = useUserStore()
 
 const roleList = ref([])
 const open = ref(false)
@@ -300,8 +302,16 @@ const { queryParams, form, rules } = toRefs(data)
 function getList() {
   loading.value = true
   listRole(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    roleList.value = response.rows
-    total.value = response.total
+    // 检查当前用户是否有superadmin权限
+    const isSuperAdmin = userStore.name.includes('superadmin')
+    // 如果不是superadmin，过滤掉roleId为1的superadmin角色
+    if (!isSuperAdmin) {
+      roleList.value = response.rows.filter(role => role.roleKey !== 'superadmin')
+      total.value = roleList.value.length
+    } else {
+      roleList.value = response.rows
+      total.value = response.total
+    }
     loading.value = false
   })
 }

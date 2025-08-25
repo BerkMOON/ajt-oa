@@ -271,3 +271,27 @@ export function getAttachmentList(processNumber) {
     method: 'get',
   })
 }
+
+export function getTitleInfos(data) {
+  return request({
+    url: '/title/getTitleInfos',
+    method: 'post',
+    data
+  })
+}
+
+export function setTitleInfo(data) {
+  return request({
+    url: '/title/batch',
+    method: 'post',
+    data
+  })
+}
+
+export function getUserInfos(data) {
+  return request({
+    url: '/system/user/getUserInfos',
+    method: 'post',
+    data
+  })
+}
