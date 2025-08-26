@@ -295,3 +295,18 @@ export function getUserInfos(data) {
     data
   })
 }
+
+export function addProcessExtra(data) {
+  return request({
+    url: '/processExtra/addAccess',
+    method: 'post',
+    data
+  })
+}
+
+export function getProcessDetailExtra(formCode) {
+  return request({
+    url: `/processExtra/queryAccessByFormCode/${formCode}`,
+    method: 'get',
+  })
+}

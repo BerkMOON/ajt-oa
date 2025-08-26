@@ -7,21 +7,6 @@
       label-width="auto"
       style="max-width: 600px; margin: auto"
     >
-      <!-- <el-form-item label="流程分组" prop="bpmnType">
-                    <el-select v-model="form.bpmnType" placeholder="请选择分组" :style="{ width: '100%' }">
-                        <el-option v-for="(item, index) in bpmnTypeOptions" :key="index" :label="item.label"
-                            :value="item.value"></el-option>
-                    </el-select>
-                </el-form-item> -->
-
-      <!--  <el-form-item label="模板类型" prop="formCode">
-                <el-select filterable v-model="form.formCode" placeholder="请选择模板类型" :style="{ width: '100%' }">
-                    <el-option v-for="(item, index) in formCodeOptions" :key="index" :label="item.value" :value="item.key">
-                        <span style="float: left">【{{ item.key }}】 {{ item.value }}</span> 
-                    </el-option>
-                </el-select>
-            </el-form-item> -->
-
       <el-form-item v-if="!copyOpt" label="业务类别" prop="formCode">
         <el-input
           v-model="form.formCode"
@@ -91,6 +76,10 @@
         </el-radio-group>
       </el-form-item>
 
+      <el-form-item label="可创建此审批的角色" prop="role">
+        <RoleSelect v-model="form.roleIdList" />
+      </el-form-item>
+
       <el-form-item label="流程说明" prop="remark">
         <el-input
           v-model="form.remark"
@@ -111,6 +100,7 @@ import { ref, reactive, onMounted, watch, getCurrentInstance } from "vue";
 import { NodeUtils } from "@/utils/antflow/nodeUtils";
 import { getDIYFromCodeData } from "@/api/workflow/index";
 import { getLowCodeFlowFormCodes } from "@/api/workflow/lowcodeApi";
+import RoleSelect from "@/components/RoleSelect/index.vue";
 const { query } = useRoute();
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(["nextChange"]);
@@ -149,6 +139,7 @@ const form = reactive({
   remark: "",
   deduplicationType: 1,
   effectiveStatus: false,
+  roleIdList: []
 });
 // 复制操作 监听formCode的变化
 watch(
@@ -173,6 +164,7 @@ onMounted(async () => {
     form.formCode = props.basicData.formCode;
     form.remark = props.basicData.remark;
     form.deduplicationType = props.basicData.deduplicationType;
+    form.roleIdList = props.basicData.roleIdList || [];
   } else {
     form.bpmnCode = generatorID;
     form.formCode = query.fc;

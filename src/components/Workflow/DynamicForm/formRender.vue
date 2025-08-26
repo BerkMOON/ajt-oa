@@ -62,12 +62,20 @@ const advanceHandleFormData = () => {
 /**表单字段权限控制 */
 const handlerFn = (w) => {
   w.options.hidden = false;//字段都隐藏，隐藏后表单字段不会自动补位
-  const numberFields = ['number', 'select', 'radio'];
+  const numberFields = ['number'];
+  const stringFields = ['select', 'radio'];
   if (numberFields.includes(w.type)) {
+    // console.log('w.options.name', w.options, formData);
     if (!w.options.multiple) {
       formData[w.options.name] = Number(formData[w.options.name]);
     }
   }
+  if (stringFields.includes(w.type)) {
+    if (!w.options.multiple) {
+      formData[w.options.name] = String(formData[w.options.name]);
+    }
+  }
+
   if (props.showSubmit) {
     w.options.disabled = false;
     w.options.readonly = false;
@@ -94,8 +102,8 @@ const handlerFn = (w) => {
       }
     }
   } else {
-    w.options.disabled = false;
-    w.options.readonly = false;
+    w.options.disabled = true;
+    w.options.readonly = true;
   }
 }
 /**递归处理表单中所有字段 */

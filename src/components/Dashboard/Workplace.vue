@@ -21,8 +21,23 @@
                         </span>
                     </div>
                 </template>
-                <el-scrollbar>
-                    <el-row :gutter="5" style="max-height:70vh;">
+                    <!-- 空状态展示 -->
+                    <div v-if="lfFlowList.length === 0" class="empty-state">
+                        <el-empty description="暂无可用的审批流程">
+                            <template #image>
+                                <el-icon size="80" color="#e6e8eb">
+                                    <document />
+                                </el-icon>
+                            </template>
+                            <template #description>
+                                <p>暂无可用的审批流程</p>
+                                <p class="empty-tip">请联系管理员配置流程权限</p>
+                            </template>
+                        </el-empty>
+                    </div>
+                    
+                    <!-- 数据列表展示 -->
+                    <el-row v-else :gutter="5" style="max-height:70vh;">
                         <el-col :lg="8" :md="12" :sm="12" :xs="24" v-for="(item, index) in lfFlowList" :key="index">
                             <el-card shadow="always" class="card-col" @click="handleStart(item)">
                                 <div>
@@ -38,12 +53,7 @@
                                 </div>
                             </el-card>
                         </el-col>
-                        <el-col :md="24">
-                            <pagination v-show="lfTotal > 0" :total="lfTotal" v-model:page="lfPageDto.page"
-                                v-model:limit="lfPageDto.pageSize" @pagination="getLFFormCodePageList" />
-                        </el-col>
                     </el-row>
-                </el-scrollbar>
             </el-card>
         </el-scrollbar>
     </div>
@@ -51,37 +61,20 @@
 
 <script setup>
 import { ref, onMounted, getCurrentInstance } from 'vue'
-import { getLFActiveFormCodePageList } from "@/api/workflow/lowcodeApi"
+import { Document } from '@element-plus/icons-vue'
+import { getLFActiveFormCodePageList, getProcessExtra } from "@/api/workflow/lowcodeApi"
+import useUserStore from "@/store/modules/user"
 const { proxy } = getCurrentInstance();
+const userInfo = useUserStore()
 let lfFlowList = ref([]);
 const lfTotal = ref(0);
 const data = reactive({
-    lfPageDto: {
-        page: 1,
-        pageSize: 20
-    },
     lfVO: {
         processState: 1,
         description: undefined
-    },
-    outsidePage: {
-        page: 1,
-        pageSize: 12
-    },
-    outsideVO: {
-        description: undefined
     }
 });
-const { lfPageDto, lfVO } = toRefs(data);
-
-let statusColor = {
-    "LEAVE_WMA": 'leave',
-    "DSFZH_WMA": 'hire',
-    "PURCHASE_WMA": 'bought',
-    "UCARREFUEl_WMA": 'trip',
-    "LFTEST_WMA": 'zhushou',
-    "BXSP_WMA": 'seal',
-};
+const { lfVO } = toRefs(data);
 
 onMounted(async () => {
     proxy.$modal.loading();
@@ -92,22 +85,50 @@ onMounted(async () => {
  * 获取低代码表单FormCode Page List
  */
 async function getLFFormCodePageList() {
-    await getLFActiveFormCodePageList(lfPageDto.value, lfVO.value).then((res) => {
-        if (res.code == 200) {
-            const totalData = res.data.map(c => {
-                return {
-                    formCode: c.key,
-                    title: c.value,
-                    formType: c.type,
-                    hasChooseApprove: c.hasStarUserChooseModule,
-                    description: c.value + '流程办理',
-                    IconUrl: getAssetsFile(statusColor[c.key] || 'FF8BA7')
-                }
-            });
-            lfFlowList.value = totalData;
-            lfTotal.value = res.pagination.totalCount;
+    try {
+        // 一次性获取所有数据，设置一个较大的pageSize
+        const allDataParams = {
+            page: 1,
+            pageSize: 500  // 设置足够大的数值获取所有数据
+        };
+        
+        // 并行请求所有表单数据和用户权限数据
+        const [formRes, extraRes] = await Promise.all([
+            getLFActiveFormCodePageList(allDataParams, lfVO.value),
+            getProcessExtra()
+        ]);
+        
+        if (formRes.code === 200) {
+            const allFormData = formRes.data.map(c => ({
+                formCode: c.key,
+                title: c.value,
+                formType: c.type,
+                hasChooseApprove: c.hasStarUserChooseModule,
+                description: c.value + '流程办理',
+            }));
+            // 如果有权限数据，进行过滤
+            if (extraRes.code === 200) {
+                // 提取用户有权限的formCode列表
+                const allowedFormCodes = extraRes.codeList;
+                // 过滤出用户有权限访问的表单
+                lfFlowList.value = allFormData.filter(form => 
+                    allowedFormCodes.includes(form.formCode)
+                );
+            } else {
+                // 如果没有权限数据或获取失败，显示所有表单
+                lfFlowList.value = allFormData;
+            }
+
+            if (userInfo.id === 1) { // 超级管理员都能发起
+                lfFlowList.value = allFormData;
+            }
+            
+            lfTotal.value = lfFlowList.value.length;
         }
-    });
+    } catch (error) {
+        console.error('获取流程列表失败:', error);
+        proxy.$modal.msgError('获取流程列表失败：' + error.message);
+    }
 }
 
 function handleStart(row) {
@@ -171,5 +192,18 @@ function getAssetsFile(pathUrl) {
 .card-icon {
     float: left;
     transform: translate(5%, -10%);
+}
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    
+    .empty-tip {
+        color: #909399;
+        font-size: 12px;
+        margin-top: 8px;
+    }
 }
 </style>

@@ -19,11 +19,8 @@
                 </div>
             </div>
             <div class="fd-nav-right">
-                <!-- <button type="button" class="fd-btn button-publish" @click="previewJson">
-                    <span>预览json</span>
-                </button> -->
                 <button type="button" class="fd-btn button-publish" @click="publish">
-                    <span>发 布</span>
+                    <span>保 存</span>
                 </button>
             </div>
         </div>
@@ -43,7 +40,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRoute } from 'vue-router';
-import { getApiWorkFlowData, setApiWorkFlowData } from '@/api/workflow/index';
+import { getApiWorkFlowData, setApiWorkFlowData, addProcessExtra, getProcessDetailExtra } from '@/api/workflow/index';
 import { FormatCommitUtils } from '@/utils/antflow/formatcommit_data';
 import { FormatDisplayUtils } from '@/utils/antflow/formatdisplay_data';
 import { NodeUtils } from '@/utils/antflow/nodeUtils';
@@ -83,11 +80,15 @@ onMounted(async () => {
     }
     let data = FormatDisplayUtils.getToTree(mockjson.data);
     proxy.$modal.closeLoading();
-    processConfig.value = data;
+    const resExtra = await getProcessDetailExtra(data.formCode)
+    processConfig.value = {
+        ...data,
+        roleIdList: resExtra?.roleList?.map(item => String(item)) || []
+    };
+
     title.value = proxy.isEmpty(data?.bpmnName) ? decodeURIComponent(route.query.fcname ?? '') : data?.bpmnName;
     nodeConfig.value = data?.nodeConfig;
     lfFormDataConfig.value = data?.lfFormData;
-    //console.log("lfFormDataConfig==========", JSON.stringify(lfFormDataConfig.value));
 });
 
 
@@ -100,25 +101,43 @@ const publish = () => {
         .then((res) => {
             //proxy.$modal.msgSuccess("设置成功,F12控制台查看数据");
             let basicData = res[0].formData;
+            let roleIdList = res[0].formData.roleIdList
             basicData.isLowCodeFlow = 1; // 1代表低代码表单 
             let lowcodeformData = res[1].formData;
             Object.assign(basicData, { lfFormData: JSON.stringify(lowcodeformData) });
             var nodes = FormatCommitUtils.formatSettings(res[2].formData);
             Object.assign(basicData, { nodes: nodes });
-            return basicData;
+            return {data: basicData, roleIdList};
         })
-        .then((data) => {
-            //console.log("提交到API===success=", JSON.stringify(data));
-            setApiWorkFlowData(data).then((resLog) => {
-                proxy.$modal.closeLoading();
-                if (resLog.code == 200) {
-                    proxy.$modal.msgSuccess("设置成功,F12控制台查看数据");
-                    let obj = { path: "flow-version", query: { formCode: data.formCode } };
-                    proxy.$tab.closeOpenPage(obj);
-                } else {
-                    proxy.$modal.msgError("提交到API返回失败" + JSON.stringify(resLog.errMsg));
+        .then(({data, roleIdList}) => {
+            // 并发执行两个API调用
+            return Promise.all([
+                setApiWorkFlowData(data),
+                addProcessExtra({
+                    formCode: data.formCode,
+                    accessType: roleIdList.length > 0 ? 2 : 1,
+                    roleIdList
+                }),
+                data.formCode
+            ]);
+        })
+        .then(([workflowRes, processRes, formCode]) => {
+            proxy.$modal.closeLoading();
+            
+            if (workflowRes.code === 200 && processRes.code === 200) {
+                proxy.$modal.msgSuccess("设置成功");
+                let obj = { path: "flow-version", query: { formCode } };
+                proxy.$tab.closeOpenPage(obj);
+            } else {
+                let errorMsg = "";
+                if (workflowRes.code !== 200) {
+                    errorMsg += "工作流设置失败: " + JSON.stringify(workflowRes.errMsg);
                 }
-            })
+                if (processRes.code !== 200) {
+                    errorMsg += (errorMsg ? "; " : "") + "流程权限设置失败: " + JSON.stringify(processRes.errMsg);
+                }
+                proxy.$modal.msgError(errorMsg);
+            }
         })
         .catch((err) => {
             proxy.$modal.closeLoading();

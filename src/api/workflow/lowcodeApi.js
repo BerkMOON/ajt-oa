@@ -7,6 +7,7 @@
  */
 import http from "@/utils/axios";
 import Cookies from "js-cookie";
+import request from '@/utils/request'
 let baseUrl = import.meta.env.VITE_APP_BASE_API;
 const headers = {
   Userid: Cookies.get("userId"),
@@ -69,4 +70,12 @@ export function createLFFormCode(data) {
   return http.post(`${baseUrl}/lowcode/createLowCodeFormCode`, data, {
     headers,
   });
+}
+
+export function getProcessExtra(data) {
+  return request({
+    url: '/processExtra/queryAccess',
+    method: 'get',
+    data
+  })
 }

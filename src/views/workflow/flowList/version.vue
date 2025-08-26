@@ -7,7 +7,7 @@
          <div class="mb-4 fl">
             <el-alert type="warning" show-icon :closable="false">
                <div class="marquee-container">
-                  <div class="marquee-text">【温馨提示】点击【启用】按钮，审批环节设计才能生效哦</div>
+                  <div class="marquee-text">【温馨提示】点击【发布】按钮，审批环节设计才能生效哦</div>
                </div>
             </el-alert>
          </div>
@@ -42,7 +42,7 @@
 
             <el-table-column label="状态" align="center" prop="effectiveStatus" width="70">
                <template #default="item">
-                  <el-tag>{{ item.row.effectiveStatus == 1 ? '活跃' : '不活跃' }}</el-tag>
+                  <el-tag>{{ item.row.effectiveStatus == 1 ? '已发布' : '未启用' }}</el-tag>
                </template>
             </el-table-column>
             <el-table-column label="描述说明" align="center" prop="remark" width="160" :show-overflow-tooltip="true" />
@@ -53,8 +53,8 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right" width="150" align="center" class-name="small-padding fixed-width">
                <template #default="scope">
-                  <el-button v-if="scope.row.effectiveStatus == 1" type="info" disabled link>启动</el-button>
-                  <el-button v-else type="success" link @click="effectiveById(scope.row)">启动</el-button>
+                  <el-button v-if="scope.row.effectiveStatus == 1" type="info" disabled link>发布</el-button>
+                  <el-button v-else type="success" link @click="effectiveById(scope.row)">发布</el-button>
                   <el-button link type="primary" @click="handleEdit(scope.row)">编辑</el-button>
                   <el-button link type="success" @click="handlePreview(scope.row)">预览</el-button>
                </template>

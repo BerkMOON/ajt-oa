@@ -1,9 +1,9 @@
 <template>
-  <div class="card-box" style="padding: 10px;">
+  <div class="card-box" style="padding: 10px">
     <div class="task-title">
       <span class="task-title-text">流程详情预览</span>
     </div>
-    <div style="background-color: #f5f5f7;padding: 15px;">
+    <div style="background-color: #f5f5f7; padding: 15px">
       <el-tabs v-model="activeTab" class="demo-tabs">
         <el-tab-pane label="流程基本信息" name="flowForm"></el-tab-pane>
         <el-tab-pane label="业务表单预览" name="formRender"></el-tab-pane>
@@ -17,8 +17,13 @@
         </el-col>
         <el-col :span="24" v-if="activeTab === 'formRender'" class="item">
           <div v-if="processConfig" class="component">
-            <component v-if="componentLoaded" :is="loadedComponent" :lfFormData="lfFormDataConfig"
-              :lfFieldPerm="lfFieldControlVOs" :isPreview="true">
+            <component
+              v-if="componentLoaded"
+              :is="loadedComponent"
+              :lfFormData="lfFormDataConfig"
+              :lfFieldPerm="lfFieldControlVOs"
+              :isPreview="true"
+            >
             </component>
           </div>
         </el-col>
@@ -29,34 +34,39 @@
         </el-col>
       </el-row>
     </div>
-    <label class="page-close-box" @click="close()"><img src="@/assets/images/antflow/back-close.png"></label>
+    <label class="page-close-box" @click="close()"
+      ><img src="@/assets/images/antflow/back-close.png"
+    /></label>
   </div>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { getApiWorkFlowData } from "@/api/workflow/index";
+import { onMounted, ref } from "vue";
+import { getApiWorkFlowData, getProcessDetailExtra } from "@/api/workflow/index";
 import BasicSetting from "@/components/Workflow/basicSetting/index.vue";
 import Process from "@/components/Workflow/Process/index.vue";
-import { FormatDisplayUtils } from '@/utils/antflow/formatdisplay_data';
-import { loadDIYComponent, loadLFComponent } from '@/views/workflow/components/componentload.js';
+import { FormatDisplayUtils } from "@/utils/antflow/formatdisplay_data";
+import {
+  loadDIYComponent,
+  loadLFComponent,
+} from "@/views/workflow/components/componentload.js";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute();
-const activeTab = ref('flowForm')
-let processConfig = ref(null)
-let lfFormDataConfig = ref(null)
-let lfFieldControlVOs = ref(null)
-let nodeConfig = ref(null)
-let title = ref('')
-let id = route.query?.id
-let loadedComponent = ref(null)
-let componentLoaded = ref(null)
+const activeTab = ref("flowForm");
+let processConfig = ref(null);
+let lfFormDataConfig = ref(null);
+let lfFieldControlVOs = ref(null);
+let nodeConfig = ref(null);
+let title = ref("");
+let id = route.query?.id;
+let loadedComponent = ref(null);
+let componentLoaded = ref(null);
 
 /** 关闭按钮 */
 function close() {
   proxy.$tab.closePage();
-};
+}
 onMounted(async () => {
   proxy.$modal.loading();
   await init();
@@ -69,22 +79,31 @@ const init = async () => {
     return;
   }
   let data = FormatDisplayUtils.getToTree(mockjson.data);
-  processConfig.value = data;
+  const resExtra = await getProcessDetailExtra(data.formCode);
+  processConfig.value = {
+    ...data,
+    roleIdList: resExtra?.roleList?.map((item) => String(item)) || [],
+  };
   title.value = data?.bpmnName;
   nodeConfig.value = data?.nodeConfig;
-  if (data.isLowCodeFlow == '1') {//低代码表单
-    lfFormDataConfig.value = data?.lfFormData
-    lfFieldControlVOs.value = JSON.stringify(data.processRecordInfo?.lfFieldControlVOs);
+  if (data.isLowCodeFlow == "1") {
+    //低代码表单
+    lfFormDataConfig.value = data?.lfFormData;
+    lfFieldControlVOs.value = JSON.stringify(
+      data.processRecordInfo?.lfFieldControlVOs
+    );
     loadedComponent.value = await loadLFComponent();
     componentLoaded.value = true;
-  } else {//自定义表单
-    loadedComponent.value = await loadDIYComponent(data.formCode).catch((err) => {
-      proxy.$modal.msgError(err);
-    });
+  } else {
+    //自定义表单
+    loadedComponent.value = await loadDIYComponent(data.formCode).catch(
+      (err) => {
+        proxy.$modal.msgError(err);
+      }
+    );
     componentLoaded.value = true;
   }
-}
-
+};
 </script>
 
 <style scoped lang="scss">
